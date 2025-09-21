@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'eclipse'
     id 'idea'
-    id("info.solidsoft.pitest") version "1.15.0"
+    id("info.solidsoft.pitest") version "1.19.0-rc.1"
 }
 
 group = 'com.example'
@@ -10,7 +10,7 @@ jar.enabled = false
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -36,7 +36,7 @@ test {
 }
 
 pitest {
-    pitestVersion = '1.15.0'
+    pitestVersion = '1.20.2'
     
     // Target classes for mutation testing
     targetClasses = ['com.example.calculator.*']
@@ -47,7 +47,7 @@ pitest {
     verbose = true
     jvmArgs = ['-Xmx1024m']
     threads = 4
-    outputFormats = ['XML', 'HTML']
+    outputFormats = ['HTML']
     
     // Mutation score threshold (optional - uncomment to enforce minimum quality)
     // mutationThreshold = 80
@@ -62,5 +62,5 @@ pitest {
     
     // Additional configuration for educational purposes
     timestampedReports = false  // Set to true for timestamped report directories
-    reportDir = 'build/reports/pitest'
+    reportDir = file('build/reports/pitest')
 }
