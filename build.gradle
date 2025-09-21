@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'idea'
+    id("info.solidsoft.pitest") version "1.15.0"
+}
+
+group = 'com.example'
+jar.enabled = false
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    developmentOnly
+    runtimeClasspath {
+        extendsFrom developmentOnly
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+pitest {
+    pitestVersion = '1.15.0'
+    
+    // Target classes for mutation testing
+    targetClasses = ['com.example.calculator.*']
+    targetTests = ['com.example.calculator.*']
+    
+    // Configuration for comprehensive mutation testing
+    junit5PluginVersion = '1.2.1'
+    verbose = true
+    jvmArgs = ['-Xmx1024m']
+    threads = 4
+    outputFormats = ['XML', 'HTML']
+    
+    // Mutation score threshold (optional - uncomment to enforce minimum quality)
+    // mutationThreshold = 80
+    
+    // Available mutators (uncomment to customize):
+    // mutators = ['STRONGER']  // Use stronger mutators for more thorough testing
+    // mutators = ['ALL']       // Enable all available mutators
+    // mutators = ['DEFAULTS']  // Use default set of mutators
+    
+    // Exclude specific mutators if needed:
+    // excludedMutators = ['REMOVE_CONDITIONALS']
+    
+    // Additional configuration for educational purposes
+    timestampedReports = false  // Set to true for timestamped report directories
+    reportDir = 'build/reports/pitest'
+}
